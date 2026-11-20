@@ -474,7 +474,13 @@ async def _lifespan(app_: FastAPI) -> AsyncIterator[None]:
 app = FastAPI(title="Directmedia MCP API", version="0.1.0", lifespan=_lifespan)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=[
+        "http://127.0.0.1:10826",
+        "http://localhost:10826",
+        "tauri://localhost",
+        "http://tauri.localhost",
+        "https://tauri.localhost",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
